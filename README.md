@@ -13,7 +13,7 @@ Desenvolvi este mini projeto para praticar lógica de programação utilizando P
 ## Tecnologias
 - Python 3
 
-## 📷 Exemplo de uso
+## Exemplo de uso
 ```text
 === CALCULADORA ===
 
