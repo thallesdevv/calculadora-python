@@ -13,6 +13,11 @@ Desenvolvi este mini projeto para praticar lógica de programação utilizando P
 ## Tecnologias
 - Python 3
 
+## Como executar
+```bash
+python calculadora.py
+```
+
 ## Exemplo de uso
 ```text
 === CALCULADORA ===
