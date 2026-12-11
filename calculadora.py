@@ -1,3 +1,13 @@
+def ler_numero(mensagem):
+    """Pede um número até a pessoa digitar um valor válido. Aceita vírgula ou ponto."""
+    while True:
+        texto = input(mensagem).strip().replace(",", ".")
+        try:
+            return float(texto)
+        except ValueError:
+            print("Valor inválido! Digite um número, por exemplo 10 ou 2,5.")
+
+
 while True:
     print("\n=== CALCULADORA ===")
     print("1 - Soma")
@@ -16,8 +26,8 @@ while True:
         print("Opção inválida!")
         continue
 
-    num1 = float(input("Digite o primeiro número: "))
-    num2 = float(input("Digite o segundo número: "))
+    num1 = ler_numero("Digite o primeiro número: ")
+    num2 = ler_numero("Digite o segundo número: ")
 
     if opcao == "1":
         resultado = num1 + num2
@@ -33,5 +43,5 @@ while True:
     else:
         print("Opção inválida!")
         continue
-    
+
     print("\nResultado:", resultado)
