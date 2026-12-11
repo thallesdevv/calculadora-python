@@ -1,3 +1,30 @@
+def soma(a, b):
+    return a + b
+
+
+def subtracao(a, b):
+    return a - b
+
+
+def multiplicacao(a, b):
+    return a * b
+
+
+def divisao(a, b):
+    if b == 0:
+        raise ZeroDivisionError("Não é possível dividir por zero.")
+    return a / b
+
+
+OPERACOES = {
+    "1": ("Soma", soma),
+    "2": ("Subtração", subtracao),
+    "3": ("Multiplicação", multiplicacao),
+    "4": ("Divisão", divisao),
+}
+OPCAO_SAIR = "5"
+
+
 def ler_numero(mensagem):
     """Pede um número até a pessoa digitar um valor válido. Aceita vírgula ou ponto."""
     while True:
@@ -8,40 +35,38 @@ def ler_numero(mensagem):
             print("Valor inválido! Digite um número, por exemplo 10 ou 2,5.")
 
 
-while True:
+def mostrar_menu():
     print("\n=== CALCULADORA ===")
-    print("1 - Soma")
-    print("2 - Subtração")
-    print("3 - Multiplicação")
-    print("4 - Divisão")
-    print("5 - Sair")
+    for codigo, (nome, _) in OPERACOES.items():
+        print(f"{codigo} - {nome}")
+    print(f"{OPCAO_SAIR} - Sair")
 
-    opcao = input("Escolha uma opção: ")
 
-    if opcao == "5":
-        print("Programa encerrado!")
-        break
+def main():
+    while True:
+        mostrar_menu()
+        opcao = input("Escolha uma opção: ").strip()
 
-    if opcao not in ("1", "2", "3", "4"):
-        print("Opção inválida!")
-        continue
+        if opcao == OPCAO_SAIR:
+            print("Programa encerrado!")
+            break
 
-    num1 = ler_numero("Digite o primeiro número: ")
-    num2 = ler_numero("Digite o segundo número: ")
-
-    if opcao == "1":
-        resultado = num1 + num2
-    elif opcao == "2":
-        resultado = num1 - num2
-    elif opcao == "3":
-        resultado = num1 * num2
-    elif opcao == "4":
-        if num2 == 0:
-            print("Não é possível dividir por zero.")
+        if opcao not in OPERACOES:
+            print("Opção inválida!")
             continue
-        resultado = num1 / num2
-    else:
-        print("Opção inválida!")
-        continue
 
-    print("\nResultado:", resultado)
+        num1 = ler_numero("Digite o primeiro número: ")
+        num2 = ler_numero("Digite o segundo número: ")
+
+        _, operacao = OPERACOES[opcao]
+        try:
+            resultado = operacao(num1, num2)
+        except ZeroDivisionError as erro:
+            print(erro)
+            continue
+
+        print("\nResultado:", resultado)
+
+
+if __name__ == "__main__":
+    main()
