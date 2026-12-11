@@ -12,6 +12,10 @@ while True:
         print("Programa encerrado!")
         break
 
+    if opcao not in ("1", "2", "3", "4"):
+        print("Opção inválida!")
+        continue
+
     num1 = float(input("Digite o primeiro número: "))
     num2 = float(input("Digite o segundo número: "))
 
@@ -23,7 +27,7 @@ while True:
         resultado = num1 * num2
     elif opcao == "4":
         if num2 == 0:
-            print("Não é possivel dividir por zero.")
+            print("Não é possível dividir por zero.")
             continue
         resultado = num1 / num2
     else:
