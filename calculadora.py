@@ -19,13 +19,33 @@ def divisao(a, b):
     return a / b
 
 
+def potencia(a, b):
+    if a == 0 and b < 0:
+        raise ZeroDivisionError("Zero não pode ser elevado a um expoente negativo.")
+    try:
+        resultado = a ** b
+    except OverflowError:
+        raise OverflowError("Resultado grande demais para calcular.") from None
+    if isinstance(resultado, complex):  # ex.: (-8) ** 0,5
+        raise ValueError("Essa potência não tem resultado entre os números reais.")
+    return resultado
+
+
+def resto(a, b):
+    if b == 0:
+        raise ZeroDivisionError("Não é possível dividir por zero.")
+    return a % b
+
+
 OPERACOES = {
     "1": ("Soma", soma),
     "2": ("Subtração", subtracao),
     "3": ("Multiplicação", multiplicacao),
     "4": ("Divisão", divisao),
+    "5": ("Potência", potencia),
+    "6": ("Resto da divisão", resto),
 }
-OPCAO_SAIR = "5"
+OPCAO_SAIR = "7"
 
 
 def ler_numero(mensagem):
@@ -75,7 +95,9 @@ def main():
         _, operacao = OPERACOES[opcao]
         try:
             resultado = operacao(num1, num2)
-        except ZeroDivisionError as erro:
+            if not math.isfinite(resultado):  # ex.: 1e308 * 10
+                raise OverflowError("Resultado grande demais para calcular.")
+        except (ZeroDivisionError, OverflowError, ValueError) as erro:
             print(erro)
             continue
 
