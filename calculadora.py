@@ -1,3 +1,6 @@
+import math
+
+
 def soma(a, b):
     return a + b
 
@@ -30,9 +33,20 @@ def ler_numero(mensagem):
     while True:
         texto = input(mensagem).strip().replace(",", ".")
         try:
-            return float(texto)
+            numero = float(texto)
         except ValueError:
-            print("Valor inválido! Digite um número, por exemplo 10 ou 2,5.")
+            pass
+        else:
+            if math.isfinite(numero):  # recusa "nan" e "inf", que o float() aceita
+                return numero
+        print("Valor inválido! Digite um número, por exemplo 10 ou 2,5.")
+
+
+def formatar_numero(valor):
+    """Mostra 15 em vez de 15.0 e 0,3 em vez de 0.30000000000000004, com vírgula decimal."""
+    if valor == 0:
+        valor = 0.0  # evita mostrar "-0"
+    return f"{valor:.15g}".replace(".", ",")
 
 
 def mostrar_menu():
@@ -65,7 +79,7 @@ def main():
             print(erro)
             continue
 
-        print("\nResultado:", resultado)
+        print("\nResultado:", formatar_numero(resultado))
 
 
 if __name__ == "__main__":
