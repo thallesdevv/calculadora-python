@@ -37,13 +37,36 @@ class TestLerNumero(unittest.TestCase):
         self.assertEqual(mock_input.call_count, 3)
         self.assertEqual(mock_print.call_count, 2)
 
+    @patch("builtins.print")
+    @patch("builtins.input", side_effect=["nan", "inf", "1e999", "3"])
+    def test_recusa_nan_e_infinito(self, _, mock_print):
+        self.assertEqual(calculadora.ler_numero("> "), 3)
+        self.assertEqual(mock_print.call_count, 3)
+
+
+class TestFormatarNumero(unittest.TestCase):
+    def test_inteiro_sem_casa_decimal(self):
+        self.assertEqual(calculadora.formatar_numero(15.0), "15")
+
+    def test_virgula_decimal(self):
+        self.assertEqual(calculadora.formatar_numero(2.5), "2,5")
+
+    def test_remove_ruido_de_ponto_flutuante(self):
+        self.assertEqual(calculadora.formatar_numero(0.1 + 0.2), "0,3")
+
+    def test_zero_negativo(self):
+        self.assertEqual(calculadora.formatar_numero(-0.0), "0")
+
+    def test_numero_grande(self):
+        self.assertEqual(calculadora.formatar_numero(1e20), "1e+20")
+
 
 class TestMain(unittest.TestCase):
     @patch("builtins.print")
     @patch("builtins.input", side_effect=["1", "10", "5", "5"])
     def test_soma_e_sair(self, _, mock_print):
         calculadora.main()
-        mock_print.assert_any_call("\nResultado:", 15.0)
+        mock_print.assert_any_call("\nResultado:", "15")
         mock_print.assert_any_call("Programa encerrado!")
 
     @patch("builtins.print")
